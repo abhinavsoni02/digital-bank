@@ -1,0 +1,41 @@
+package com.digitalbank.service;
+
+import com.digitalbank.model.Account;
+import com.digitalbank.repository.AccountRepository;
+import org.springframework.stereotype.Service;
+import com.digitalbank.model.AccountType;
+
+
+import java.util.List;
+
+@Service
+public class AccountService {
+
+    private final AccountRepository accountRepository;
+
+    public AccountService(AccountRepository accountRepository) {
+        this.accountRepository = accountRepository;
+    }
+
+    public Account createAccount(String name, Double balance) {
+        Account account = new Account();
+        account.setName(name);
+        account.setBalance(balance);
+
+        account.setAccountType(AccountType.SAVINGS);
+
+        return accountRepository.save(account);
+    }
+
+    public List<Account> getAllAccounts() {
+        return accountRepository.findAll();
+    }
+
+    public Account getAccountById(Long id) {
+        return accountRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException(
+                        "Account not found with id: " + id
+                ));
+    }
+
+}
