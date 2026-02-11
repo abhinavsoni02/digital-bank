@@ -18,6 +18,7 @@ public class AccountController {
         this.accountService = accountService;
     }
 
+    // CREATE
     @PostMapping
     public Account createAccount(@Valid @RequestBody Account account) {
         return accountService.createAccount(
@@ -28,14 +29,34 @@ public class AccountController {
         );
     }
 
+    // GET ALL
     @GetMapping
     public List<Account> getAllAccounts() {
         return accountService.getAllAccounts();
     }
 
+    // GET BY ID
     @GetMapping("/{id}")
     public Account getAccountById(@PathVariable Long id) {
         return accountService.getAccountById(id);
 
+    }
+    //  UPDATE
+    @PutMapping("/{id}")
+    public Account updateAccount(@PathVariable Long id,
+                                 @RequestBody Account account) {
+
+        return accountService.updateAccount(
+                id,
+                account.getName(),
+                account.getBalance(),
+                account.getAccountType()
+        );
+    }
+
+    //  DELETE
+    @DeleteMapping("/{id}")
+    public void deleteAccount(@PathVariable Long id) {
+        accountService.deleteAccount(id);
     }
 }

@@ -38,4 +38,26 @@ public class AccountService {
                 ));
     }
 
+    public Account updateAccount(Long id, String name, Double balance, AccountType accountType)
+    {
+        Account existingAccount = accountRepository.findById(id).orElseThrow(() ->
+            new RuntimeException("Account not found with id: " + id)
+            );
+        existingAccount.setName(name);
+        existingAccount.setBalance(balance);
+        existingAccount.setAccountType(accountType);
+
+        return accountRepository.save(existingAccount);
+
+    }
+
+    public void deleteAccount(Long id)
+    {
+        Account existingAccount = accountRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Account not found with id:" + id)
+                );
+        accountRepository.delete(existingAccount);
+
+    }
+
 }
