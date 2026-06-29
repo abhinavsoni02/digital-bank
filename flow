@@ -1,0 +1,9 @@
+Client (Postman / Browser)
+        ↓
+Controller  (HTTP layer)
+        ↓
+Service     (Business logic)
+        ↓
+Repository  (Database)
+        ↓
+H2 Database
