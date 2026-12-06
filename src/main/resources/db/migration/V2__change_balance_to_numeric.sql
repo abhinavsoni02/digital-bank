@@ -1,0 +1,3 @@
+ALTER TABLE account
+ALTER COLUMN balance TYPE NUMERIC(19,2)
+USING balance::NUMERIC(19,2);

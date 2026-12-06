@@ -11,7 +11,8 @@ import java.time.LocalDateTime;
 
 
 @Entity
-public class Account {
+public class Account
+{
 
 
     @Id
@@ -23,6 +24,7 @@ public class Account {
 
     @NotNull(message = "Balance is required")
     @DecimalMin("0.0")
+    @Column(precision = 19, scale = 2, nullable = false)
     private BigDecimal balance;
 
     @Enumerated(EnumType.STRING)

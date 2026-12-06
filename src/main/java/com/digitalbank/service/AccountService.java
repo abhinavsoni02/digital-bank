@@ -4,6 +4,7 @@ import com.digitalbank.model.Account;
 import com.digitalbank.repository.AccountRepository;
 import org.springframework.stereotype.Service;
 import com.digitalbank.model.AccountType;
+import com.digitalbank.exception.AccountNotFoundException;
 
 
 import java.math.BigDecimal;
@@ -33,9 +34,8 @@ public class AccountService {
 
     public Account getAccountById(Long id) {
         return accountRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException(
-                        "Account not found with id: " + id
-                ));
+                .orElseThrow(() -> new AccountNotFoundException(id));
+                //.orElseThrow(() -> new RuntimeException("Account not found with id: " + id));
     }
 
     public Account updateAccount(Long id, String name, BigDecimal balance, AccountType accountType)
